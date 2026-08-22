@@ -2,11 +2,11 @@
 
 ## Status
 
-Not started. Complete only after the underlying Week 0 decisions have been frozen.
+Session 1 was frozen on 2026-08-22. The final Week 0 review is not started.
 
 ## Completion checklist
 
-- [ ] The operational decision, decision owner, action, and timing are explicit.
+- [x] The operational decision, provisional decision owner, action, and timing are explicit.
 - [ ] The prediction unit and eligible population are unambiguous.
 - [ ] The prediction event is tied to a reliable timestamp.
 - [ ] The target and positive-class boundary are operationally measurable.
@@ -35,4 +35,4 @@ TBD: ready, conditionally ready, or not ready to begin data/model work.
 
 ## Unresolved issues
 
-TBD after the final Week 0 review.
+The current tagged register is maintained in `DECISION_LOG.md`. In particular, the $p_0$-vs-$\tau$ relevance gap, independent verification of priority-queue capability, and the authority-contingent choice between single- and two-gate workflows must remain visible in later sessions.

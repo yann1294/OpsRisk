@@ -2,17 +2,18 @@
 
 ## Status
 
-Week 0 draft. This register establishes review fields; it does not approve any feature yet.
+Week 0 draft. Session 1 fixed the information cutoff but approved no features.
 
 ## Availability rule
 
-A feature may be considered only when its value would have been available to the production prediction process at order approval time. Historical aggregates must use only records whose relevant events occurred before that time.
+A feature may be considered only when its value was available to the production prediction process by the exact order-approval timestamp. The one-hour warning-delivery allowance does not extend this cutoff. Historical aggregates must use only prior events and outcomes available by that timestamp.
 
 ## Candidate-feature register
 
 | Feature or family | Source | Event time | Available-to-system time | Known by approval? | Historical cutoff rule | Leakage risk | Decision |
 |---|---|---|---|---|---|---|---|
-| TBD | TBD | TBD | TBD | TBD | TBD | TBD | Unreviewed |
+| Order information | TBD | TBD | TBD | TBD | TBD | Post-approval revision | Unreviewed |
+| Customer information | TBD | TBD | TBD | TBD | TBD | Privacy, consent, future aggregates | Unreviewed |
 
 ## Required reviews
 
@@ -26,6 +27,7 @@ For each candidate, establish:
 - whether it directly or indirectly encodes delivery outcomes or later events;
 - how historical aggregates avoid looking into the future;
 - whether the feature would exist and behave similarly in production.
+- whether customer information is permissible for this purpose.
 
 ## Common leakage risks to test
 
@@ -35,6 +37,7 @@ For each candidate, establish:
 - Aggregates computed using future orders or outcomes.
 - Fulfilment attributes assigned only after approval.
 - Data exports whose contents reflect later corrections.
+- The post-prediction disposition and queue-change audit trail.
 
 ## Open questions
 
@@ -42,4 +45,11 @@ For each candidate, establish:
 - Are source tables event-versioned or overwritten?
 - Can availability time be reconstructed independently of event time?
 - Which candidate feature families are expected to exist at approval?
+- Is approval time stable, unique, and free from backdating?
+- Can historical values be reconstructed as they appeared at approval?
+- What governance rule permits each proposed customer feature?
+
+## Workflow fields excluded from prediction
+
+`flag_status`, flag-open time, disposition time, actor, and post-flag queue changes are evaluation and operations records created after prediction. They must not be approval-time features.
 
